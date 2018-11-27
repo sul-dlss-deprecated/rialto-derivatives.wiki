@@ -3,11 +3,12 @@ ssh -i ~/.ssh/rialto.pem -L 9999:rialto-dev.clqwjadk8neo.us-west-2.neptune.amazo
 ```
 
 ```
-echo 'select ?s ?p ?o where {?s ?p ?o} limit 10' > sparql.txt
-curl --data-urlencode query@sparql.txt http://localhost:9999/sparql
+echo 'select ?s ?p ?o where {?s ?p ?o} limit 10' > ten-triples.sparql
+curl --data-urlencode query@ten-triples.sparql http://localhost:9999/sparql
 ```
 
 Count of the triples:
 ```
-echo 'select (COUNT(?s) as ?triples) where {?s ?p ?o}' > sparql.txt
+echo 'select (COUNT(?s) as ?triples) where {?s ?p ?o}' > count-all.sparql
+curl --data-urlencode query@count-all.sparql http://localhost:9999/sparql
 ```
